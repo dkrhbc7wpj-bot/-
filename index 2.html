@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كوفي فلور | Coffee Flor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            espresso: '#14110f',
+            roast: '#1e1916',
+            carddark: '#26201c',
+            sand: '#f7f3ed',
+            warmcream: '#efe8de',
+            amberflor: '#d49b4b',
+            amberdeep: '#b57b2c',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #14110f;
+      color: #f7f3ed;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(20, 17, 15, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .menu-card {
+      background: linear-gradient(145deg, rgba(38, 32, 28, 0.92), rgba(28, 23, 20, 0.96));
+      border: 1px solid rgba(212, 155, 75, 0.16);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 155, 75, 0.42);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.65);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amberflor selection:text-espresso">
+
+  <!-- Top Sticky Header -->
+  <header class="glass-nav sticky top-0 z-30 border-b border-amberflor/15">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <!-- Brand Title (Hidden trigger: 5 quick clicks opens login silently without any visual clue) -->
+      <div
+        id="brand-trigger"
+        class="select-none cursor-pointer flex items-center gap-3 group"
+        title=""
+      >
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amberflor to-amberdeep text-espresso flex items-center justify-center font-extrabold text-xl shadow-lg shadow-amberflor/20">
+          ف
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-sand group-hover:text-amberflor transition-colors">
+            كوفي فلور
+          </h1>
+          <p class="text-xs text-sand/60 font-medium">قائمة المنيو</p>
+        </div>
+      </div>
+
+      <!-- Subtle Currency Badge -->
+      <div class="px-3 py-1.5 rounded-full bg-carddark border border-amberflor/20 text-xs font-semibold text-amberflor">
+        الأسعار بالدينار العراقي (د.ع)
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-3">
+      <nav id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" aria-label="أقسام المنيو">
+        <!-- Populated dynamically -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Menu Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 space-y-10">
+    <!-- Hero / Welcome Banner -->
+    <section class="rounded-3xl bg-gradient-to-l from-carddark via-roast to-carddark border border-amberflor/20 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-amberflor/15 text-amberflor mb-2">
+          أهلاً بكم في كوفي فلور
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-sand">
+          تشكيلة الأراكيل والمشروبات
+        </h2>
+        <p class="text-sm text-sand/70 mt-1">
+          نكهات مختارة بعناية وجلسة مريحة يومياً في كوفي فلور.
+        </p>
+      </div>
+      <div class="text-xs text-sand/55 bg-espresso/60 border border-sand/10 rounded-2xl px-4 py-3 self-start sm:self-center">
+        قائمة عرض إلكترونية
+      </div>
+    </section>
+
+    <!-- Dynamic Menu Sections -->
+    <div id="menu-sections" class="space-y-10">
+      <!-- Rendered via JS -->
+    </div>
+  </main>
+
+  <!-- Compact Footer with Hidden Programmer Reveal -->
+  <footer class="border-t border-amberflor/15 bg-roast/80 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col items-center justify-center text-center gap-2">
+      <button
+        id="about-toggle-btn"
+        type="button"
+        class="px-4 py-1.5 rounded-full text-xs font-bold bg-carddark hover:bg-amberflor/20 text-sand/80 hover:text-amberflor border border-amberflor/20 transition-all cursor-pointer"
+      >
+        من نحن
+      </button>
+      <div
+        id="about-reveal"
+        class="hidden text-xs sm:text-sm font-semibold text-amberflor pt-1 transition-opacity duration-300"
+      >
+        المبرمج احمد كمال
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden Login Modal (No hints, no placeholders revealing credentials) -->
+  <div
+    id="login-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-sm rounded-3xl bg-carddark border border-amberflor/30 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-extrabold text-sand">تسجيل الدخول</h3>
+        <button
+          id="close-login-modal"
+          type="button"
+          class="w-8 h-8 rounded-full bg-espresso text-sand/70 hover:text-sand flex items-center justify-center text-sm cursor-pointer"
+          aria-label="إغلاق"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-username" class="block text-xs font-bold text-sand/80 mb-1.5">
+            اسم المستخدم
+          </label>
+          <input
+            id="login-username"
+            type="text"
+            autocomplete="off"
+            required
+            class="w-full rounded-xl bg-espresso border border-sand/15 focus:border-amberflor focus:outline-none px-3.5 py-2.5 text-sm text-sand"
+          />
+        </div>
+
+        <div>
+          <label for="login-password" class="block text-xs font-bold text-sand/80 mb-1.5">
+            الرمز السري
+          </label>
+          <input
+            id="login-password"
+            type="password"
+            autocomplete="off"
+            required
+            class="w-full rounded-xl bg-espresso border border-sand/15 focus:border-amberflor focus:outline-none px-3.5 py-2.5 text-sm text-sand"
+          />
+        </div>
+
+        <p id="login-error" class="hidden text-xs font-bold text-red-400">
+          بيانات الدخول غير صحيحة
+        </p>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-xl bg-gradient-to-l from-amberflor to-amberdeep text-espresso font-extrabold text-sm hover:brightness-110 transition cursor-pointer"
+        >
+          دخول
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Management Modal -->
+  <div
+    id="admin-modal"
+    class="fixed inset-0 z-50 hidden items-start justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-2xl rounded-3xl bg-carddark border border-amberflor/30 p-5 sm:p-7 my-6 shadow-2xl space-y-7">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between border-b border-sand/10 pb-4">
+        <div>
+          <h3 class="text-xl font-extrabold text-sand">إدارة المنيو</h3>
+          <p class="text-xs text-sand/60 mt-0.5">إضافة وحذف المنتجات وتحديث بيانات الدخول</p>
+        </div>
+        <button
+          id="close-admin-modal"
+          type="button"
+          class="px-3.5 py-1.5 rounded-xl bg-espresso hover:bg-red-500/20 text-sand/80 hover:text-red-300 border border-sand/10 text-xs font-bold transition cursor-pointer"
+        >
+          خروج
+        </button>
+      </div>
+
+      <!-- Add Product Form -->
+      <form id="add-item-form" class="rounded-2xl bg-espresso/80 border border-amberflor/20 p-4 sm:p-5 space-y-4">
+        <h4 class="text-sm font-extrabold text-amberflor">إضافة منتج جديد</h4>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="new-item-category" class="block text-xs font-bold text-sand/80 mb-1">
+              القسم
+            </label>
+            <select
+              id="new-item-category"
+              class="w-full rounded-xl bg-carddark border border-sand/15 focus:border-amberflor focus:outline-none px-3 py-2 text-sm text-sand"
+            >
+              <option value="hookah">الأراكيل</option>
+              <option value="hot">المشروبات الحارة</option>
+              <option value="cold">المشروبات الباردة</option>
+              <option value="extras">إضافات</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="new-item-name" class="block text-xs font-bold text-sand/80 mb-1">
+              اسم المنتج
+            </label>
+            <input
+              id="new-item-name"
+              type="text"
+              required
+              class="w-full rounded-xl bg-carddark border border-sand/15 focus:border-amberflor focus:outline-none px-3 py-2 text-sm text-sand"
+            />
+          </div>
+
+          <div>
+            <label for="new-item-price" class="block text-xs font-bold text-sand/80 mb-1">
+              السعر (د.ع)
+            </label>
+            <input
+              id="new-item-price"
+              type="number"
+              min="0"
+              step="50"
+              required
+              class="w-full rounded-xl bg-carddark border border-sand/15 focus:border-amberflor focus:outline-none px-3 py-2 text-sm text-sand"
+            />
+          </div>
+
+          <div>
+            <label for="new-item-badge" class="block text-xs font-bold text-sand/80 mb-1">
+              وسم اختياري (مثال: الأكثر طلباً)
+            </label>
+            <input
+              id="new-item-badge"
+              type="text"
+              class="w-full rounded-xl bg-carddark border border-sand/15 focus:border-amberflor focus:outline-none px-3 py-2 text-sm text-sand"
+            />
+          </div>
+        </div>
+
+        <div id="new-item-desc-wrap">
+          <label for="new-item-desc" class="block text-xs font-bold text-sand/80 mb-1">
+            وصف قصير (للمشروبات)
+          </label>
+          <input
+            id="new-item-desc"
+            type="text"
+            class="w-full rounded-xl bg-carddark border border-sand/15 focus:border-amberflor focus:outline-none px-3 py-2 text-sm text-sand"
+          />
+        </div>
+
+        <div id="new-item-image-wrap" class="space-y-2">
+          <label class="block text-xs font-bold text-sand/80">
+            صورة المنتج (رفع ملف أو رابط صورة حقيقية)
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              id="new-item-file"
+              type="file"
+              accept="image/*"
+              class="w-full rounded-xl bg-carddark border border-sand/15 px-3 py-2 text-xs text-sand file:mr-0 file:ml-3 file:px-3 file:py-1 file:rounded-lg file:border-0 file:bg-amberflor file:text-espresso file:font-bold file:cursor-pointer"
+            />
+            <input
+              id="new-item-url"
+              type="url"
+              placeholder="https://..."
+              class="w-full rounded-xl bg-carddark border border-sand/15 focus:border-amberflor focus:outline-none px-3 py-2 text-xs text-sand"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span id="add-item-feedback" class="text-xs font-bold text-emerald-400 hidden">
+            تمت إضافة المنتج بنجاح
+          </span>
+          <button
+            type="submit"
+            class="mr-auto px-5 py-2.5 rounded-xl bg-gradient-to-l from-amberflor to-amberdeep text-espresso font-extrabold text-xs sm:text-sm hover:brightness-110 transition cursor-pointer"
+          >
+            إضافة إلى المنيو
+          </button>
+        </div>
+      </form>
+
+      <!-- Existing Items List with Delete -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-extrabold text-sand">المنتجات الحالية (حذف منتج)</h4>
+        <div id="admin-items-list" class="max-h-64 overflow-y-auto space-y-2 pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Update Credentials Form -->
+      <form id="credentials-form" class="rounded-2xl bg-espresso/80 border border-sand/15 p-4 sm:p-5 space-y-4">
+        <h4 class="text-sm font-extrabold text-amberflor">تغيير اسم المستخدم والرمز السري</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cred-username" class="block text-xs font-bold text-sand/80 mb-1">
+              اسم المستخدم الجديد
+            </label>
+            <input
+              id="cred-username"
+              type="text"
+              required
+              class="w-full rounded-xl bg-carddark border border-sand/15 focus:border-amberflor focus:outline-none px-3 py-2 text-sm text-sand"
+            />
+          </div>
+          <div>
+            <label for="cred-password" class="block text-xs font-bold text-sand/80 mb-1">
+              الرمز السري الجديد
+            </label>
+            <input
+              id="cred-password"
+              type="text"
+              required
+              class="w-full rounded-xl bg-carddark border border-sand/15 focus:border-amberflor focus:outline-none px-3 py-2 text-sm text-sand"
+            />
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span id="cred-feedback" class="text-xs font-bold text-emerald-400 hidden">
+            تم حفظ اسم المستخدم والرمز السري
+          </span>
+          <button
+            type="submit"
+            class="mr-auto px-4 py-2 rounded-xl bg-carddark hover:bg-amberflor/20 text-amberflor border border-amberflor/30 font-bold text-xs transition cursor-pointer"
+          >
+            حفظ البيانات
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Storage Keys
+    const MENU_STORAGE_KEY = 'coffee_flor_menu_v1';
+    const CREDS_STORAGE_KEY = 'coffee_flor_creds_v1';
+
+    // Default Credentials
+    const DEFAULT_CREDS = {
+      username: 'hamza',
+      password: 'hamza2026'
+    };
+
+    // Fallback real photo URLs (small thumbnails in UI)
+    const FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=240&q=75';
+
+    // Initial Menu Data
+    // Note: No descriptions for hookah items; no photo for hookah cup extra item ("اضافة فنجان اركيلة").
+    const DEFAULT_MENU_ITEMS = [
+      // الأراكيل
+      {
+        id: 'hk-mint',
+        category: 'hookah',
+        name: 'نعناع',
+        badge: 'الأكثر طلباً',
+        price: 3000,
+        description: '',
+        image: 'https://images.unsplash.com/photo-1628557044797-f21a177c37ec?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'hk-gum-mint',
+        category: 'hookah',
+        name: 'علج بنعناع',
+        badge: '',
+        price: 3000,
+        description: '',
+        image: 'https://images.unsplash.com/photo-1587888637140-849be55d91e7?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'hk-lemon-mint',
+        category: 'hookah',
+        name: 'ليمون بنعناع',
+        badge: '',
+        price: 3000,
+        description: '',
+        image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'hk-grape',
+        category: 'hookah',
+        name: 'عنب',
+        badge: '',
+        price: 3000,
+        description: '',
+        image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'hk-english',
+        category: 'hookah',
+        name: 'انكليزي',
+        badge: '',
+        price: 3000,
+        description: '',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'hk-double-apple',
+        category: 'hookah',
+        name: 'تفاحتين',
+        badge: '',
+        price: 3000,
+        description: '',
+        image: 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=240&q=75'
+      },
+
+      // المشروبات الحارة
+      {
+        id: 'hot-tea',
+        category: 'hot',
+        name: 'شاي',
+        badge: '',
+        price: 500,
+        description: 'شاي أحمر ساخن بنكهة كلاسيكية هادئة.',
+        image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'hot-karak',
+        category: 'hot',
+        name: 'شاي كرك',
+        badge: '',
+        price: 1000,
+        description: 'مزيج الشاي بالحليب والهيل والتوابل العطرية.',
+        image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'hot-coffee',
+        category: 'hot',
+        name: 'قهوه',
+        badge: '',
+        price: 1000,
+        description: 'قهوة ساخنة محضرة بعناية لقوام غني ومذاق أصيل.',
+        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'hot-cocoa',
+        category: 'hot',
+        name: 'ككاو',
+        badge: '',
+        price: 1000,
+        description: 'مشروب كاكاو ساخن كريمي بطعم الشوكولاتة الغني.',
+        image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=240&q=75'
+      },
+
+      // المشروبات الباردة
+      {
+        id: 'cold-pepsi',
+        category: 'cold',
+        name: 'ببسي',
+        badge: '',
+        price: 1000,
+        description: 'مشروب غازي بارد ومنعش.',
+        image: 'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'cold-seven',
+        category: 'cold',
+        name: 'سفن',
+        badge: '',
+        price: 1000,
+        description: 'مشروب ليمون غازي بارد بطعم خفيف ومنعش.',
+        image: 'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'cold-mojito',
+        category: 'cold',
+        name: 'الموهيتو',
+        badge: '',
+        price: 1500,
+        description: 'مشروب بارد منعش بنكهة النعناع والحمضيات.',
+        image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=240&q=75'
+      },
+      {
+        id: 'cold-water',
+        category: 'cold',
+        name: 'الماء',
+        badge: '',
+        price: 250,
+        description: 'مياه شرب نقية وباردة.',
+        image: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=240&q=75'
+      },
+
+      // إضافات (بدون صورة للفنجان الإضافي)
+      {
+        id: 'extra-hookah-cup',
+        category: 'extras',
+        name: 'اضافة فنجان اركيلة',
+        badge: '',
+        price: 2000,
+        description: '',
+        image: null
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل' },
+      { id: 'hookah', label: 'الأراكيل' },
+      { id: 'hot', label: 'المشروبات الحارة' },
+      { id: 'cold', label: 'المشروبات الباردة' },
+      { id: 'extras', label: 'إضافات' }
+    ];
+
+    // App State
+    let activeCategory = 'all';
+    let menuItems = loadMenuItems();
+    let creds = loadCredentials();
+    let uploadedImageDataUrl = '';
+    let brandClickTimestamps = [];
+
+    function loadMenuItems() {
+      try {
+        const raw = localStorage.getItem(MENU_STORAGE_KEY);
+        if (!raw) return [...DEFAULT_MENU_ITEMS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_MENU_ITEMS];
+      } catch (err) {
+        return [...DEFAULT_MENU_ITEMS];
+      }
+    }
+
+    function saveMenuItems() {
+      try {
+        localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(menuItems));
+      } catch (err) {
+        // Ignore storage quota errors gracefully
+      }
+    }
+
+    function loadCredentials() {
+      try {
+        const raw = localStorage.getItem(CREDS_STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_CREDS };
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username && parsed.password) {
+          return { username: String(parsed.username), password: String(parsed.password) };
+        }
+        return { ...DEFAULT_CREDS };
+      } catch (err) {
+        return { ...DEFAULT_CREDS };
+      }
+    }
+
+    function saveCredentials(newCreds) {
+      creds = { username: newCreds.username.trim(), password: newCreds.password };
+      try {
+        localStorage.setItem(CREDS_STORAGE_KEY, JSON.stringify(creds));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function formatIQD(amount) {
+      const num = Number(amount) || 0;
+      return `${num.toLocaleString('en-US')} د.ع`;
+    }
+
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById('category-tabs');
+      tabsEl.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            data-cat="${cat.id}"
+            class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+              isActive
+                ? 'bg-gradient-to-l from-amberflor to-amberdeep text-espresso shadow-md shadow-amberflor/20'
+                : 'bg-carddark text-sand/75 hover:text-sand border border-sand/10'
+            }"
+          >
+            ${escapeHtml(cat.label)}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('.cat-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderCategoryTabs();
+          renderMenuSections();
+        });
+      });
+    }
+
+    function renderMenuSections() {
+      const container = document.getElementById('menu-sections');
+      const visibleCategories = activeCategory === 'all'
+        ? CATEGORIES.filter((c) => c.id !== 'all')
+        : CATEGORIES.filter((c) => c.id === activeCategory);
+
+      container.innerHTML = visibleCategories.map((cat) => {
+        const items = menuItems.filter((item) => item.category === cat.id);
+        if (!items.length) return '';
+
+        return `
+          <section class="space-y-4">
+            <div class="flex items-center justify-between border-b border-amberflor/20 pb-2.5">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-sand">${escapeHtml(cat.label)}</h3>
+              <span class="text-xs font-bold text-amberflor/80">${items.length} أصناف</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+              ${items.map((item) => renderMenuCard(item)).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      // Attach image fallback handlers safely
+      container.querySelectorAll('img[data-fallback]').forEach((img) => {
+        img.addEventListener('error', function onImgError() {
+          if (this.dataset.appliedFallback) return;
+          this.dataset.appliedFallback = '1';
+          this.src = FALLBACK_PHOTO;
+        });
+      });
+    }
+
+    function renderMenuCard(item) {
+      // Hookah items must NOT show any description
+      const showDescription = item.category !== 'hookah' && Boolean(item.description && item.description.trim());
+      // Extra hookah cup item has no image; other items with an image show a small compact thumbnail
+      const showThumbnail = item.id !== 'extra-hookah-cup' && Boolean(item.image);
+
+      return `
+        <article class="menu-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3.5">
+          <div class="flex items-center gap-3.5 min-w-0">
+            ${
+              showThumbnail
+                ? `
+                  <img
+                    src="${escapeAttr(item.image)}"
+                    alt="${escapeAttr(item.name)}"
+                    data-fallback="1"
+                    class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 border border-amberflor/20 bg-espresso"
+                  />
+                `
+                : ''
+            }
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-base sm:text-lg font-extrabold text-sand truncate">
+                  ${escapeHtml(item.name)}
+                </h4>
+                ${
+                  item.badge
+                    ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amberflor/20 text-amberflor border border-amberflor/30">${escapeHtml(item.badge)}</span>`
+                    : ''
+                }
+              </div>
+              ${
+                showDescription
+                  ? `<p class="text-xs sm:text-sm text-sand/65 mt-1 leading-relaxed">${escapeHtml(item.description)}</p>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          <div class="shrink-0 text-left">
+            <span class="inline-block px-3 py-1.5 rounded-xl bg-espresso/90 border border-amberflor/25 text-xs sm:text-sm font-extrabold text-amberflor whitespace-nowrap">
+              ${formatIQD(item.price)}
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    // Hidden Access Trigger: 5 quick clicks on brand header or Ctrl+Shift+A
+    function setupHiddenAccess() {
+      const trigger = document.getElementById('brand-trigger');
+      trigger.addEventListener('click', () => {
+        const now = Date.now();
+        brandClickTimestamps = brandClickTimestamps.filter((t) => now - t < 1800);
+        brandClickTimestamps.push(now);
+        if (brandClickTimestamps.length >= 5) {
+          brandClickTimestamps = [];
+          openLoginModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+          e.preventDefault();
+          openLoginModal();
+        }
+      });
+    }
+
+    function openLoginModal() {
+      const modal = document.getElementById('login-modal');
+      const errorEl = document.getElementById('login-error');
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
+      errorEl.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('login-username').focus();
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      document.getElementById('cred-username').value = creds.username;
+      document.getElementById('cred-password').value = creds.password;
+      toggleCategoryFields();
+      renderAdminItemsList();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleCategoryFields() {
+      const cat = document.getElementById('new-item-category').value;
+      const descWrap = document.getElementById('new-item-desc-wrap');
+      const imgWrap = document.getElementById('new-item-image-wrap');
+
+      // Hookah items have no description; extra hookah cup has no image
+      descWrap.classList.toggle('hidden', cat === 'hookah' || cat === 'extras');
+      imgWrap.classList.toggle('hidden', cat === 'extras');
+    }
+
+    function renderAdminItemsList() {
+      const listEl = document.getElementById('admin-items-list');
+      const catLabels = {
+        hookah: 'الأراكيل',
+        hot: 'المشروبات الحارة',
+        cold: 'المشروبات الباردة',
+        extras: 'إضافات'
+      };
+
+      if (!menuItems.length) {
+        listEl.innerHTML = `<p class="text-xs text-sand/50 py-3 text-center">لا توجد منتجات حالياً</p>`;
+        return;
+      }
+
+      listEl.innerHTML = menuItems.map((item) => `
+        <div class="flex items-center justify-between gap-3 rounded-xl bg-espresso border border-sand/10 px-3.5 py-2.5">
+          <div class="min-w-0">
+            <span class="text-sm font-bold text-sand">${escapeHtml(item.name)}</span>
+            <span class="text-xs text-sand/50 mx-1.5">• ${escapeHtml(catLabels[item.category] || item.category)}</span>
+            <span class="text-xs font-bold text-amberflor">(${formatIQD(item.price)})</span>
+          </div>
+          <button
+            type="button"
+            data-delete-id="${escapeAttr(item.id)}"
+            class="delete-item-btn shrink-0 px-3 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-bold transition cursor-pointer"
+          >
+            حذف
+          </button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.delete-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-delete-id');
+          menuItems = menuItems.filter((i) => i.id !== targetId);
+          saveMenuItems();
+          renderMenuSections();
+          renderAdminItemsList();
+        });
+      });
+    }
+
+    function setupModalsAndForms() {
+      document.getElementById('close-login-modal').addEventListener('click', closeLoginModal);
+      document.getElementById('close-admin-modal').addEventListener('click', closeAdminModal);
+
+      document.getElementById('login-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'login-modal') closeLoginModal();
+      });
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('login-username').value.trim();
+        const p = document.getElementById('login-password').value;
+        const errEl = document.getElementById('login-error');
+
+        if (u === creds.username && p === creds.password) {
+          errEl.classList.add('hidden');
+          closeLoginModal();
+          openAdminModal();
+        } else {
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('new-item-category').addEventListener('change', toggleCategoryFields);
+
+      // File reader for uploaded product image
+      document.getElementById('new-item-file').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) {
+          uploadedImageDataUrl = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedImageDataUrl = typeof reader.result === 'string' ? reader.result : '';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('add-item-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const category = document.getElementById('new-item-category').value;
+        const name = document.getElementById('new-item-name').value.trim();
+        const price = Number(document.getElementById('new-item-price').value) || 0;
+        const badge = document.getElementById('new-item-badge').value.trim();
+        const description = category === 'hookah' || category === 'extras'
+          ? ''
+          : document.getElementById('new-item-desc').value.trim();
+        const urlInput = document.getElementById('new-item-url').value.trim();
+
+        if (!name) return;
+
+        let chosenImage = null;
+        if (category !== 'extras') {
+          chosenImage = uploadedImageDataUrl || urlInput || FALLBACK_PHOTO;
+        }
+
+        const newItem = {
+          id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          category,
+          name,
+          badge,
+          price,
+          description,
+          image: chosenImage
+        };
+
+        menuItems.push(newItem);
+        saveMenuItems();
+        renderMenuSections();
+        renderAdminItemsList();
+
+        // Reset form
+        e.target.reset();
+        uploadedImageDataUrl = '';
+        toggleCategoryFields();
+
+        const feedback = document.getElementById('add-item-feedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 2500);
+      });
+
+      document.getElementById('credentials-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newUser = document.getElementById('cred-username').value.trim();
+        const newPass = document.getElementById('cred-password').value;
+        if (!newUser || !newPass) return;
+
+        saveCredentials({ username: newUser, password: newPass });
+        const feedback = document.getElementById('cred-feedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 2500);
+      });
+    }
+
+    function setupAboutSection() {
+      const btn = document.getElementById('about-toggle-btn');
+      const reveal = document.getElementById('about-reveal');
+      btn.addEventListener('click', () => {
+        reveal.classList.toggle('hidden');
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Initialize App
+    renderCategoryTabs();
+    renderMenuSections();
+    setupHiddenAccess();
+    setupModalsAndForms();
+    setupAboutSection();
+  </script>
+</body>
+</html>
